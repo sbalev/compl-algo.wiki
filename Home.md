@@ -36,7 +36,7 @@ C'est un algorithme basé sur le principe « diviser pour régner ». On divise 
 
 Supposons que nous avons résolu le problème pour la séquence `x[0]...x[i - 1]`. La solution pour `x[0]...x[i]` est soit la solution précédente, soit la sous-séquence de somme maximale qui se termine dans `x[i]`.
 
-J'ai implanté les quatre algorithmes en Java. La classe `MaxSubSum` (dans le dépôt principal) a un constructeur qui remplit le tableau avec des nombres aléatoires et des méthodes `calc1()` - `calc4()` qui correspondent aux algorithmes 1 - 4.
+J'ai implanté les quatre algorithmes en Java. La classe [`MaxSubSum`](https://github.com/sbalev/compl-algo/blob/master/MaxSubSum.java) a un constructeur qui remplit le tableau avec des nombres aléatoires et des méthodes `calc1()` - `calc4()` qui correspondent aux algorithmes 1 - 4. Pour simplifier, on ne ne calcule que la somme maximale, mais le code peut être facilement modifié pour garder les indices du début et de la fin de la sous-séquence qui correspond à cette somme.
 
 ---
 
@@ -46,7 +46,7 @@ J'ai implanté les quatre algorithmes en Java. La classe `MaxSubSum` (dans le d�
 
 ## Performances
 
-J'ai mesuré le temps d'exécution des quatre algorithmes sur mon vieillissant Intel(R) Core(TM) i7-4600U CPU à 2.10GHz en variant la taille `n` des problèmes. Voici quelques tracés du temps d'exécution en fonction de la taille du problème avec des zooms différents.
+J'ai mesuré le temps d'exécution des quatre algorithmes sur ma vieillissante CPU Intel(R) Core(TM) i7-4600U à 2.10GHz en variant la taille `n` des problèmes. Voici quelques tracés du temps d'exécution en fonction de la taille du problème avec des zooms différents.
 
 ![n = 0...5000](rt_5K.png)
 
@@ -64,11 +64,11 @@ J'ai mesuré le temps d'exécution des quatre algorithmes sur mon vieillissant I
 
 À titre d'exemple, considérons l'algorithme 2. Sa complexité est *O(n<sup>2</sup>)*, ce qui signifie qu'il existe une constante *c* et un nombre *N*, tels que pour tout *N > n*, le temps d'exécution *T(n)* est majoré par *cn<sup>2</sup>*.
 
-Même si ce n'est pas le vrai temps d'exécution, *T(n) = cn<sup>2</sup>* est une bonne approximation. Pour illustrer cela, j'ai comparé l'implantation en Java avec une implantation en C (dans le dépôt principal) de l'algorithme 2.
+Même si ce n'est pas le vrai temps d'exécution, *T(n) = cn<sup>2</sup>* est une bonne approximation. Pour illustrer cela, j'ai comparé l'implantation en Java avec [une implantation en C](https://github.com/sbalev/compl-algo/blob/master/maxsubsum.c) de l'algorithme 2.
 
 ![Java vs C](rt_jc.png)
 
-On voit que *cn<sup>2</sup>* est une très bonne approximation du temps d'exécution dans les deux cas. Les constantes c<sub>Java</sub> = 1.7e-10 et c<sub>C</sub> = 7.1e-10 sont déterminées de façon à ce que la courbe corresponde mieux aux données expérimentales en utilisant la méthode des moindres carrés. Il se trouve que l'implantation en Java est environ 4 fois plus rapide que celle en C sur mon système. Néanmoins le comportement de l'algorithme ne change pas et le temps d'exécution croît toujours comme le carré de la taille du problème. Il me suffit d'exécuter le code en C sur une machine 4 fois plus rapide pour obtenir la Performance du code Java sur ma machine et cela quelle que soit la taille du problème.
+On voit que *cn<sup>2</sup>* est une très bonne approximation du temps d'exécution dans les deux cas. Les constantes c<sub>Java</sub> = 1.7e-10 et c<sub>C</sub> = 7.1e-10 sont déterminées de façon à ce que la courbe corresponde mieux aux données expérimentales en utilisant la méthode des moindres carrés. Il se trouve que l'implantation en Java est environ 4 fois plus rapide que celle en C sur mon système. Néanmoins le comportement de l'algorithme ne change pas et le temps d'exécution croît toujours comme le carré de la taille du problème. Il me suffit d'exécuter le code en C sur une machine 4 fois plus rapide pour obtenir la performance du code Java sur ma machine et cela quelle que soit la taille du problème.
 
 ---
 
@@ -90,7 +90,9 @@ J'ai fait une estimation du temps d'exécution de chaque algorithme basée sur s
 
 ![Temps d'exécution estimé (en loglog)](rt_log.png)
 
-L'ordre de grandeur caractèrise *l'algorithme*. Les constantes dépendent de détails comme l'implémentation ou les caractéristiques de la machine cible. Un algorithme de plus faible complexité sera beaucoup plus rapide sur des entrées de taille importante.Supposons que j'exécute l'algorithme 4 à la main en faisant une itération en 5 secondes. Pour *n* > 500 000 environ je serai plus rapide que mon ordinateur qui exécute l'algorithme 1 !
+L'ordre de grandeur caractèrise *l'algorithme*. Les constantes dépendent de détails comme l'implémentation ou les caractéristiques de la machine cible. Un algorithme de plus faible complexité sera beaucoup plus rapide sur des entrées de taille importante. Supposons que j'exécute l'algorithme 4 à la main en faisant une itération en 5 secondes. Pour *n* > 500 000 environ je serai plus rapide que mon ordinateur qui exécute l'algorithme 1 !
+
+![Temps d'exécution estimé (en loglog)](rt_manual.png)
 
 ---
 
