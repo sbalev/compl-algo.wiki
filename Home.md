@@ -6,7 +6,7 @@ Nous allons analyser quelques algorithmes de résolution d'un problème avec des
 
 > Soit `x` une séquence (un tableau) de `n` nombres.Trouver la sous-séquence dont la somme d'éléments est maximale.
 
-*Remarque :* Si tous les nombres sont négatifs, on considère que la sous-séquence de somme maximale est vide et que la somme maximale es 0.
+*Remarque :* Si tous les nombres sont négatifs, on considère que la sous-séquence de somme maximale est vide et que la somme maximale est 0.
 
 *Exemple :*  `x = [31, -41, 59, 26, -53, 58, 97, -93, -23, 84]`. La sous-séquence de somme maximale est `[59, 26, -53, 58, 97]` et cette somme est `x[2...6]` = 187.
 
