@@ -76,7 +76,7 @@ On voit que *cn<sup>2</sup>* est une très bonne approximation du temps d'exécu
 
 ---
 
-**Exercice 5.** Soit *t* le temps d'exécution de l'algorithme *i*, *i = 1, 2, 4* sur une machine donnée. Estimez les quantités suivantes en fonction de *t* et *n* :
+**Exercice 5.** Soit *t* le temps d'exécution de l'algorithme *i*, *i = 1, 2, 4* pour un problème de taille *n* sur une machine donnée. Estimez les quantités suivantes en fonction de *t* et *n* :
 
   * le temps d'exécution pour un problème de taille 10 *n* ;
   * le temps d'exécution pour un problème de taille *n* sur une machine 10 fois plus rapide ;
